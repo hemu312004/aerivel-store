@@ -1,0 +1,23 @@
+"""Original, fictional product catalogue. Prices and stock are demo data only."""
+PRODUCTS = [
+ ("arc-lamp","Arc No. 01 Lamp","Living",12900,7,"Soft geometry. A sculptural lamp with a broad fabric-inspired dome, imagined for reading corners.","lamp","#e9cbbb","#8b432d","#f6e3cb"),
+ ("terra-vase","Terra Ripple Vase","Living",5600,9,"An abstract ribbed vessel with a warm clay finish and a quiet architectural shape.","vase","#eee1ce","#a26c48","#dac2a1"),
+ ("form-bowl","Form Ceramic Bowl","Living",3800,12,"A low, softly curved bowl with subtle bands of sand-toned color.","bowl","#cfd5d0","#597268","#e7e3cf"),
+ ("fold-throw","Fold Woven Throw","Living",8600,8,"A textured fold of muted mineral tones, designed around an easy layered silhouette.","throw","#e0d1bd","#8e7762","#f4e7d5"),
+ ("spire-clock","Spire Desk Clock","Workspace",6900,10,"A pared-back circular desk clock with a simple face and sculptural plinth.","clock","#c2d4d3","#365963","#f2ece2"),
+ ("folio-notebook","Folio Grid Notebook","Workspace",2400,18,"A clean cloth-inspired cover, an understated bookmark and a compact working format.","notebook","#e4d9ce","#62524a","#f5e9d9"),
+ ("frame-stand","Frame Laptop Stand","Workspace",8900,5,"An angled sculptural workstation riser imagined in an ash-colored finish.","stand","#d9c3ad","#644e3f","#e9dfcf"),
+ ("line-organizer","Line Desk Organizer","Workspace",4800,14,"A modular tray concept with compartments for pens, small objects and daily essentials.","organizer","#d8ded0","#6b795c","#e9e7db"),
+ ("axis-bottle","Axis Travel Bottle","Travel",4200,16,"A slim, rounded insulated-bottle concept with a contrasting cap and a quiet matte finish.","bottle","#d2d7d6","#46666c","#e4ddd1"),
+ ("drift-pack","Drift Day Pack","Travel",11800,6,"A softly structured compact pack with contrasting seams and a generous top opening.","pack","#d4c7b2","#6e6551","#ded8ca"),
+ ("orbit-pouch","Orbit Carry Pouch","Travel",3400,11,"A compact everyday pouch with a curved zip line and contrasting pull tab.","pouch","#e4c8b4","#995d3d","#f4e7d8"),
+ ("horizon-wallet","Horizon Card Wallet","Travel",3200,19,"A minimal layered wallet design with contrasting slots and precise edge detailing.","wallet","#d1bca6","#76533d","#d9c5ac"),
+ ("dawn-cup","Dawn Ceramic Cup","Ritual",2800,20,"A rounded handled cup inspired by slow morning rituals and warm neutral colors.","cup","#e8d6c1","#ba7858","#f1e2d0"),
+ ("grain-press","Grain Coffee Press","Ritual",7900,6,"A cylindrical press concept with a simple handle, contrasting top and repeating bands.","press","#d5d9d3","#597067","#e9e5d9"),
+ ("still-candle","Still Candle Vessel","Ritual",3600,13,"A minimalist candle concept imagined in a pale vessel with a dark, graphic label.","candle","#e8d6c7","#b57863","#f5e8d8"),
+ ("tide-diffuser","Tide Reed Diffuser","Ritual",5400,9,"A narrow glass-inspired vessel with sculptural reeds and a clean geometric silhouette.","diffuser","#d9d6c8","#81755b","#f5ebd9"),
+ ("cove-seat","Cove Accent Stool","Living",14800,3,"A rounded compact stool concept with softly tapered legs and a broad seat.","stool","#c8d2c7","#4f7166","#e4ddd0"),
+ ("relay-sleeve","Relay Laptop Sleeve","Workspace",5800,10,"A neat flat sleeve concept with a folded flap and two-tone seam detail.","sleeve","#d5d0c4","#777261","#e9e3d4"),
+ ("trail-tote","Trail Utility Tote","Travel",4900,15,"A simple sturdy tote concept with rounded corners, contrasting handles and a generous opening.","tote","#d2c5b5","#6d6358","#ebe0cf"),
+ ("morning-tray","Morning Oak Tray","Ritual",6200,8,"A low rounded tray concept with softly carved edges and a subtle wood-inspired rhythm.","tray","#eed2ae","#966643","#f7e4c8"),
+]

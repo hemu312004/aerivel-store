@@ -23,6 +23,10 @@ node tests/verify_ui.cjs
 
 Eight actual HTTP/database test groups and five frontend-script scenarios passed, including account isolation, persistence, concurrent stock checks and duplicate checkout retries.
 
+Desktop browser end-to-end smoke check: filtered Living products, opened a product, registered a fictional account, added/saved a product, refreshed to verify persisted state, changed quantity, created a simulated order, checked stock/order history and re-login persistence, then deleted the fictional account.
+
+[Architecture and verification](docs/implementation.md)
+
 **Stack:** Python, FastAPI, SQLite, JavaScript, HTML, CSS, original SVG illustrations.
 
 The checkout is a simulation: no real payments, shipping, addresses, card details or merchant transactions. Independent AI-assisted portfolio project with fictional products, not client work.

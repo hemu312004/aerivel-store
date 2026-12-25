@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-label="Original fictional illustration of Line Desk Organizer">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d8ded0"/><stop offset="1" stop-color="#f6f2e9"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<rect width="600" height="520" fill="url(#bg)"/><circle cx="486" cy="112" r="92" fill="#fff" opacity=".23"/><path d="M0 454 Q300 396 600 454 V520 H0Z" fill="#6b795c" opacity=".1"/>
+<ellipse cx="300" cy="453" rx="184" ry="28" fill="#273c3b" opacity=".18" filter="url(#s)"/>
+<rect x="112" y="206" width="376" height="225" rx="33" fill="#6b795c"/><rect x="130" y="224" width="340" height="188" rx="22" fill="#e9e7db"/><path d="M300 224 V412 M130 320 H300" stroke="#6b795c" stroke-width="13"/><rect x="329" y="259" width="96" height="15" rx="7" fill="#6b795c"/><circle cx="213" cy="274" r="20" fill="#6b795c"/><rect x="153" y="350" width="122" height="10" rx="5" fill="#6b795c"/>
+<text x="24" y="32" font-family="Arial,sans-serif" font-size="11" fill="#253b37" letter-spacing="2" opacity=".77">AERIVEL / OBJECT STUDY</text>
+<text x="576" y="492" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#253b37" opacity=".75">FICTIONAL DESIGN</text></svg>
