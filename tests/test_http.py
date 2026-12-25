@@ -86,8 +86,8 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(len({p["slug"] for p in products}),20)
         for p in products:
             image=self.require(c.call("/"+p["image"]),200)
-            self.assertIn(b"<svg",image);self.assertIn(b"FICTIONAL DESIGN",image)
-        self.assertIn(b"<svg",self.require(c.call("/static/images/hero.svg"),200))
+            self.assertTrue(image.startswith(b"\xff\xd8\xff"));self.assertTrue(p["image"].endswith(".jpg"))
+        self.assertTrue(self.require(c.call("/static/images/hero.jpg"),200).startswith(b"\xff\xd8\xff"))
         self.assertIn(b"/api/checkout",self.require(c.call("/static/app.js"),200))
         filtered=self.require(c.call("/api/catalog?category=Workspace&sort=price_asc&max_price=6000&in_stock=true"),200)
         self.assertTrue(filtered);self.assertTrue(all(p["category"]=="Workspace" and p["price_cents"]<=6000 for p in filtered))

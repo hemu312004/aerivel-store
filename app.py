@@ -152,7 +152,7 @@ def create_app(database=None):
 
     def product(row):
         return {"slug":row["slug"],"name":row["name"],"category":row["category"],"price_cents":row["price_cents"],
-                "stock":row["stock"],"description":row["description"],"image":"static/images/"+row["slug"]+".svg"}
+                "stock":row["stock"],"description":row["description"],"image":"static/images/"+row["slug"]+".jpg"}
     def user_session(conn,request,required=True,csrf=False):
         token=request.cookies.get(COOKIE)
         row=None

@@ -47,9 +47,9 @@ async function main(){
     const context={document,fetch:fetchLocal,URLSearchParams,Intl,Date,crypto:{randomUUID},setTimeout,clearTimeout,console};
     vm.createContext(context);vm.runInContext(source,context,{filename:"static/app.js"});
     await waitFor(()=>get("products").children.length===20,"catalogue not rendered");
-    assert.equal(get("result-count").textContent,"20 fictional products");
+    assert.equal(get("result-count").textContent,"20 products");
     const living=categoryButtons.find(b=>b.dataset.category==="Living");
-    await living.click();await waitFor(()=>get("result-count").textContent==="5 fictional products","category filter incorrect");
+    await living.click();await waitFor(()=>get("result-count").textContent==="5 products","category filter incorrect");
     await get("reset-filters").click();await waitFor(()=>get("products").children.length===20,"reset failed");
     console.log("PASS: actual UI loads 20 real catalog records, filters category and resets.");
 
@@ -60,7 +60,7 @@ async function main(){
     const copy=get("detail-body").children[0].children[1];
     await copy.children.find(node=>node.className==="detail-actions").children[0].click();
     assert.equal(get("auth-dialog").open,true);
-    await get("auth-switch").click();assert.equal(get("auth-submit").textContent,"Register fictional account");
+    await get("auth-switch").click();assert.equal(get("auth-submit").textContent,"Create demo account");
     get("username").value="ui-demo-shopper";get("password").value="disposable-demo-password";
     await get("auth-form").dispatch("submit");
     await waitFor(()=>get("bag-count").textContent==="1","pending add did not reach real API");
@@ -69,7 +69,7 @@ async function main(){
 
     await get("products").children[0].children[0].children[1].click();
     await waitFor(()=>get("saved-count").textContent==="1","wishlist failed");
-    await get("saved").click();await waitFor(()=>get("result-count").textContent==="1 fictional product","saved view failed");
+    await get("saved").click();await waitFor(()=>get("result-count").textContent==="1 product","saved view failed");
     await get("reset-filters").click();await waitFor(()=>get("products").children.length===20,"reset saved failed");
     console.log("PASS: real wishlist and saved-product view.");
 
@@ -78,7 +78,7 @@ async function main(){
     const controls=get("cart-items").children[0].children[1].children.find(node=>node.className==="cart-control");
     await controls.children[2].click();await waitFor(()=>get("cart-total").textContent==="$258.00","quantity update failed");
     assert.equal(get("checkout").disabled,true);get("checkout-confirm").checked=true;await get("checkout-confirm").dispatch("change");assert.equal(get("checkout").disabled,false);
-    await get("checkout").click();await waitFor(()=>get("bag-count").textContent==="0"&&get("cart-message").textContent.includes("fictional order"),"checkout event did not create demo order");
+    await get("checkout").click();await waitFor(()=>get("bag-count").textContent==="0"&&get("cart-message").textContent.includes("Simulation complete"),"checkout event did not create demo order");
     get("cart-dialog").close();await get("account").click();await get("orders-open").click();
     await waitFor(()=>get("orders-dialog").open&&get("order-list").children.length===1,"order history failed");
     assert.ok(get("order-list").textContent.includes("SIMULATED"));assert.ok(get("order-list").textContent.includes("Arc No. 01 Lamp × 2"));
