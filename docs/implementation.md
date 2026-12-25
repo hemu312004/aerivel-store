@@ -1,6 +1,6 @@
 # Aerivel Studio — Original full-stack ecommerce demo
 
-**Independent AI-assisted portfolio practice project, not a client project or functioning merchant.** Aerivel Studio, the twenty products, illustrations, prices and initial inventory are fictional. No real payment, shipping, address, card, email or merchant transaction is involved. Hemanth should personally review the code, run the application and tests, and understand its limitations before presenting it professionally.
+**Independent AI-assisted portfolio practice project, not a client project or functioning merchant.** Aerivel Studio, the twenty products, illustrations, prices and initial inventory are fictional. No real payment, shipping, address, card, email or merchant transaction is involved.
 
 ## Run locally
 Prerequisites: Python 3.12 (verified with 3.12.16). On Windows PowerShell, extract this folder and run:
