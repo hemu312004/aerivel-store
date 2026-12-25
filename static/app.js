@@ -36,14 +36,14 @@ function categoryButtons(){
 function renderProducts(){
   const container=get("products");container.replaceChildren();categoryButtons();header();
   const displayed=savedOnly?products.filter(product=>wishSaved(product.slug)):products;
-  get("result-count").textContent=displayed.length+" fictional product"+(displayed.length===1?"":"s");
+  get("result-count").textContent=displayed.length+" product"+(displayed.length===1?"":"s");
   get("collection-title").textContent=savedOnly?"Your saved objects.":category?category+" objects.":"Objects worth keeping.";
-  get("collection-description").textContent=savedOnly?"Your browser's saved fictional products.":"Browse original, thoughtfully illustrated fictional products.";
+  get("collection-description").textContent=savedOnly?"Your browser's saved products.":"Browse products represented by licensed stock photography.";
   for(const product of displayed){
     const card=elt("article",undefined,"product-card");
     const imageBox=elt("div",undefined,"product-image");
     const open=elt("button",undefined,"product-open");open.type="button";open.setAttribute("aria-label","View "+product.name);
-    const img=elt("img");img.src=product.image;img.alt="Original fictional illustration of "+product.name;img.loading="lazy";
+    const img=elt("img");img.src=product.image;img.alt=""+product.name;img.loading="lazy";
     open.append(img);open.addEventListener("click",()=>showProduct(product.slug));
     const heart=elt("button",wishSaved(product.slug)?"♥":"♡","heart"+(wishSaved(product.slug)?" saved":""));
     heart.setAttribute("aria-label",(wishSaved(product.slug)?"Remove from":"Save to")+" wishlist: "+product.name);
@@ -55,7 +55,7 @@ function renderProducts(){
     meta.append(name,elt("span",money(product.price_cents),"product-price"));
     const bottom=elt("div",undefined,"card-bottom"),add=elt("button",product.stock?"Add to bag":"Out of stock","card-add");
     add.disabled=!product.stock;add.addEventListener("click",()=>addProduct(product,1));
-    bottom.append(elt("small",product.stock?"In stock · "+product.stock+" demo units":"Out of stock"),add);
+    bottom.append(elt("small",product.stock?"In stock · "+product.stock+" units":"Out of stock"),add);
     card.append(imageBox,meta,bottom);container.append(card);
   }
   if(!displayed.length)container.append(elt("div",savedOnly?"No saved objects match these filters.":"No objects match the selected filters. Try resetting them.","empty-grid"));
@@ -72,7 +72,7 @@ async function loadCatalog(){
 function requireUser(action){return action();}
 get("account").addEventListener("click",()=>openDialog("account-dialog"));
 get("delete-account").addEventListener("click",async()=>{
- if(busy||!window.confirm("Reset this browser's fictional bag, wishlist, stock and simulated orders?"))return;
+ if(busy||!window.confirm("Reset saved preferences and demo orders?"))return;
  try{browserStore.reset();savedOnly=false;checkoutKey=null;closeDialog("account-dialog");await refreshAccount();await loadCatalog();status("Local demo reset.","success");}
  catch(error){status(error.message,"error");}
 });
@@ -105,18 +105,18 @@ async function addProduct(product,quantity){
 async function showProduct(slug){
   try{
     const product=await request("/api/products/"+slug),target=get("detail-body");target.replaceChildren();
-    const grid=elt("div",undefined,"detail-grid"),img=elt("img");img.src=product.image;img.alt="Original fictional illustration of "+product.name;
+    const grid=elt("div",undefined,"detail-grid"),img=elt("img");img.src=product.image;img.alt=""+product.name;
     const copy=elt("div",undefined,"detail-copy");
     copy.append(elt("div",product.category.toUpperCase()+" / OBJECT STUDY","eyebrow"));
     const title=elt("h2",product.name);title.id="detail-title";copy.append(title,elt("strong",money(product.price_cents),"detail-price"),elt("p",product.description));
     const qtyLine=elt("label",undefined,"quantity-line"),qty=elt("input");qty.type="number";qty.min="1";qty.max=String(Math.min(20,product.stock));qty.value="1";qty.setAttribute("aria-label","Quantity");qty.disabled=!product.stock;
-    qtyLine.append(elt("span","Quantity"),qty,elt("span",product.stock?product.stock+" demo units available":"Currently out of stock"));copy.append(qtyLine);
+    qtyLine.append(elt("span","Quantity"),qty,elt("span",product.stock?product.stock+" units available":"Currently out of stock"));copy.append(qtyLine);
     const actions=elt("div",undefined,"detail-actions"),add=elt("button",product.stock?"Add to bag ↗":"Out of stock","button primary"),save=elt("button",wishSaved(product.slug)?"♥ Saved":"♡ Save","button secondary");
     save.id="detail-wish";save.setAttribute("aria-pressed",String(wishSaved(product.slug)));add.disabled=!product.stock;
     add.addEventListener("click",()=>{const amount=Number(qty.value);if(!Number.isInteger(amount)||amount<1||amount>Math.min(product.stock,20)){get("detail-message").textContent="Choose a valid quantity.";return;}addProduct(product,amount);});
     save.addEventListener("click",()=>toggleWish(product,!wishSaved(product.slug)));
     actions.append(add,save);copy.append(actions);
-    const message=elt("p",undefined,"dialog-status");message.id="detail-message";message.setAttribute("role","status");copy.append(message,elt("div","Original fictional product design for a software demonstration. Prices and inventory are synthetic. No real product, payment, delivery or warranty.","detail-box"));
+    const message=elt("p",undefined,"dialog-status");message.id="detail-message";message.setAttribute("role","status");copy.append(message,elt("div","Illustrative photograph. Demo checkout only.","detail-box"));
     grid.append(img,copy);target.append(grid);openDialog("product-dialog");
   }catch(error){status(error.message,"error");}
 }
@@ -126,7 +126,7 @@ function updateCheckoutButton(){
 function renderCart(){
   header();const target=get("cart-items");target.replaceChildren();
   for(const item of cart.items){
-    const row=elt("div",undefined,"cart-item"),img=elt("img");img.src=item.image;img.alt="Original fictional illustration of "+item.name;
+    const row=elt("div",undefined,"cart-item"),img=elt("img");img.src=item.image;img.alt=""+item.name;
     const info=elt("div",undefined,"cart-info");info.append(elt("strong",item.name),elt("small",money(item.price_cents)+" each · "+item.stock+" available"));
     if(item.quantity>item.stock)info.append(elt("small","Stock changed: reduce or remove this quantity."));
     const controls=elt("div",undefined,"cart-control"),less=elt("button","−","qty-button"),more=elt("button","+","qty-button"),remove=elt("button","Remove","cart-remove");
@@ -140,7 +140,7 @@ function renderCart(){
     }
     info.append(controls);row.append(img,info,elt("strong",money(item.line_total_cents),"cart-line-total"));target.append(row);
   }
-  if(!cart.items.length)target.append(elt("div","Your shopping bag is empty. Explore the fictional collection.","empty-dialog"));
+  if(!cart.items.length)target.append(elt("div","Your shopping bag is empty.","empty-dialog"));
   get("cart-total").textContent=money(cart.total_cents);updateCheckoutButton();
 }
 async function setCart(slug,quantity){
@@ -158,13 +158,13 @@ get("cart-open").addEventListener("click",()=>requireUser(async()=>{
 get("checkout-confirm").addEventListener("change",updateCheckoutButton);
 get("checkout").addEventListener("click",async()=>{
   if(busy||!get("checkout-confirm").checked||!cart.items.length)return;
-  busy=true;updateCheckoutButton();dialogStatus("cart-message","Creating fictional order…");
+  busy=true;updateCheckoutButton();dialogStatus("cart-message","Placing demo order…");
   // Local-only action label; no network request.
   if(!checkoutKey) checkoutKey=String(Date.now())+"-"+Math.random().toString(36).slice(2);
   try{
     const order=await request("/api/checkout","POST",{confirm:true,checkout_key:checkoutKey});
     checkoutKey=null;get("checkout-confirm").checked=false;cart=await request("/api/cart");renderCart();await loadCatalog();
-    dialogStatus("cart-message",order.reference+" created. This is a fictional order; no payment or shipment.");
+    dialogStatus("cart-message",order.reference+" placed. No payment or shipment.");
     status("Simulated order "+order.reference+" created.","success");
   }catch(error){
     dialogStatus("cart-message",error.message,true);
@@ -182,7 +182,7 @@ async function showOrders(){
         const row=elt("div",undefined,"order-row");row.append(elt("span",item.name+" × "+item.quantity),elt("span",money(item.price_cents*item.quantity)));panel.append(row);
       }target.append(panel);
     }
-    if(!orders.length)target.append(elt("div","No fictional orders yet.","empty-dialog"));openDialog("orders-dialog");
+    if(!orders.length)target.append(elt("div","No orders yet.","empty-dialog"));openDialog("orders-dialog");
   }catch(error){status(error.message,"error");}
 }
 get("orders-open").addEventListener("click",showOrders);

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-label="Original fictional illustration of Dawn Ceramic Cup">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8d6c1"/><stop offset="1" stop-color="#f6f2e9"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="12"/></filter></defs>
-<rect width="600" height="520" fill="url(#bg)"/><circle cx="486" cy="112" r="92" fill="#fff" opacity=".23"/><path d="M0 454 Q300 396 600 454 V520 H0Z" fill="#ba7858" opacity=".1"/>
-<ellipse cx="300" cy="453" rx="184" ry="28" fill="#273c3b" opacity=".18" filter="url(#s)"/>
-<path d="M425 241 C519 216 521 370 428 365" stroke="#ba7858" stroke-width="27" fill="none"/><path d="M144 218 H424 L403 396 Q284 456 166 396 Z" fill="#ba7858"/><ellipse cx="284" cy="218" rx="140" ry="41" fill="#f1e2d0" stroke="#ba7858" stroke-width="6"/><ellipse cx="284" cy="221" rx="119" ry="28" fill="#263b39" opacity=".64"/><path d="M174 365 Q284 397 394 365" stroke="#f1e2d0" stroke-width="5" fill="none"/>
-<text x="24" y="32" font-family="Arial,sans-serif" font-size="11" fill="#253b37" letter-spacing="2" opacity=".77">AERIVEL / OBJECT STUDY</text>
-<text x="576" y="492" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#253b37" opacity=".75">FICTIONAL DESIGN</text></svg>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-label="Original fictional illustration of Still Candle Vessel">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8d6c7"/><stop offset="1" stop-color="#f6f2e9"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="12"/></filter></defs>
-<rect width="600" height="520" fill="url(#bg)"/><circle cx="486" cy="112" r="92" fill="#fff" opacity=".23"/><path d="M0 454 Q300 396 600 454 V520 H0Z" fill="#b57863" opacity=".1"/>
-<ellipse cx="300" cy="453" rx="184" ry="28" fill="#273c3b" opacity=".18" filter="url(#s)"/>
-<rect x="194" y="221" width="212" height="227" rx="29" fill="#f5e8d8" stroke="#b57863" stroke-width="6"/><ellipse cx="300" cy="220" rx="106" ry="37" fill="#f5e8d8" stroke="#b57863" stroke-width="6"/><ellipse cx="300" cy="222" rx="86" ry="25" fill="#fff4dd"/><rect x="298" y="198" width="4" height="24" fill="#263b39"/><path d="M300 200 C275 175 305 146 305 131 C324 160 324 187 300 200Z" fill="#e0a354"/><rect x="236" y="306" width="128" height="71" rx="4" fill="#b57863"/><path d="M257 333 H343 M268 349 H332" stroke="#f5e8d8" stroke-width="3"/>
-<text x="24" y="32" font-family="Arial,sans-serif" font-size="11" fill="#253b37" letter-spacing="2" opacity=".77">AERIVEL / OBJECT STUDY</text>
-<text x="576" y="492" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#253b37" opacity=".75">FICTIONAL DESIGN</text></svg>

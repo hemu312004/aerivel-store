@@ -5,17 +5,17 @@ const CATALOG = [
     "category": "Living",
     "price_cents": 12900,
     "stock": 7,
-    "description": "Soft geometry. A sculptural lamp with a broad fabric-inspired dome, imagined for reading corners.",
-    "image": "static/images/arc-lamp.svg"
+    "description": "A compact globe-style lamp, imagined for quiet reading corners.",
+    "image": "static/images/arc-lamp.jpg"
   },
   {
     "slug": "terra-vase",
-    "name": "Terra Ripple Vase",
+    "name": "Terra Ceramic Vase",
     "category": "Living",
     "price_cents": 5600,
     "stock": 9,
-    "description": "An abstract ribbed vessel with a warm clay finish and a quiet architectural shape.",
-    "image": "static/images/terra-vase.svg"
+    "description": "A matte ochre ceramic vessel with a simple sculptural profile.",
+    "image": "static/images/terra-vase.jpg"
   },
   {
     "slug": "form-bowl",
@@ -23,17 +23,17 @@ const CATALOG = [
     "category": "Living",
     "price_cents": 3800,
     "stock": 12,
-    "description": "A low, softly curved bowl with subtle bands of sand-toned color.",
-    "image": "static/images/form-bowl.svg"
+    "description": "A pale sculptural ceramic bowl with a softly curved profile.",
+    "image": "static/images/form-bowl.jpg"
   },
   {
     "slug": "fold-throw",
-    "name": "Fold Woven Throw",
+    "name": "Fold Knitted Throw",
     "category": "Living",
     "price_cents": 8600,
     "stock": 8,
-    "description": "A textured fold of muted mineral tones, designed around an easy layered silhouette.",
-    "image": "static/images/fold-throw.svg"
+    "description": "A textured knitted throw in warm neutral colors, imagined for layering.",
+    "image": "static/images/fold-throw.jpg"
   },
   {
     "slug": "spire-clock",
@@ -41,17 +41,17 @@ const CATALOG = [
     "category": "Workspace",
     "price_cents": 6900,
     "stock": 10,
-    "description": "A pared-back circular desk clock with a simple face and sculptural plinth.",
-    "image": "static/images/spire-clock.svg"
+    "description": "A minimalist rectangular desk clock with clean lines.",
+    "image": "static/images/spire-clock.jpg"
   },
   {
     "slug": "folio-notebook",
-    "name": "Folio Grid Notebook",
+    "name": "Folio Notebook",
     "category": "Workspace",
     "price_cents": 2400,
     "stock": 18,
-    "description": "A clean cloth-inspired cover, an understated bookmark and a compact working format.",
-    "image": "static/images/folio-notebook.svg"
+    "description": "A warm rust-colored notebook with a dark elastic closure.",
+    "image": "static/images/folio-notebook.jpg"
   },
   {
     "slug": "frame-stand",
@@ -59,8 +59,8 @@ const CATALOG = [
     "category": "Workspace",
     "price_cents": 8900,
     "stock": 5,
-    "description": "An angled sculptural workstation riser imagined in an ash-colored finish.",
-    "image": "static/images/frame-stand.svg"
+    "description": "An angled laptop riser concept for a thoughtfully organized workstation.",
+    "image": "static/images/frame-stand.jpg"
   },
   {
     "slug": "line-organizer",
@@ -68,8 +68,8 @@ const CATALOG = [
     "category": "Workspace",
     "price_cents": 4800,
     "stock": 14,
-    "description": "A modular tray concept with compartments for pens, small objects and daily essentials.",
-    "image": "static/images/line-organizer.svg"
+    "description": "A compact wooden organizer concept with spaces for stationery and a clock.",
+    "image": "static/images/line-organizer.jpg"
   },
   {
     "slug": "axis-bottle",
@@ -77,8 +77,8 @@ const CATALOG = [
     "category": "Travel",
     "price_cents": 4200,
     "stock": 16,
-    "description": "A slim, rounded insulated-bottle concept with a contrasting cap and a quiet matte finish.",
-    "image": "static/images/axis-bottle.svg"
+    "description": "A pale reusable bottle concept with a contrasting carry lid.",
+    "image": "static/images/axis-bottle.jpg"
   },
   {
     "slug": "drift-pack",
@@ -86,8 +86,8 @@ const CATALOG = [
     "category": "Travel",
     "price_cents": 11800,
     "stock": 6,
-    "description": "A softly structured compact pack with contrasting seams and a generous top opening.",
-    "image": "static/images/drift-pack.svg"
+    "description": "A softly structured neutral day pack for everyday carry.",
+    "image": "static/images/drift-pack.jpg"
   },
   {
     "slug": "orbit-pouch",
@@ -95,8 +95,8 @@ const CATALOG = [
     "category": "Travel",
     "price_cents": 3400,
     "stock": 11,
-    "description": "A compact everyday pouch with a curved zip line and contrasting pull tab.",
-    "image": "static/images/orbit-pouch.svg"
+    "description": "A compact pale drawstring pouch concept for small everyday objects.",
+    "image": "static/images/orbit-pouch.jpg"
   },
   {
     "slug": "horizon-wallet",
@@ -104,8 +104,8 @@ const CATALOG = [
     "category": "Travel",
     "price_cents": 3200,
     "stock": 19,
-    "description": "A minimal layered wallet design with contrasting slots and precise edge detailing.",
-    "image": "static/images/horizon-wallet.svg"
+    "description": "A warm leather-look wallet concept with overlapping card pockets.",
+    "image": "static/images/horizon-wallet.jpg"
   },
   {
     "slug": "dawn-cup",
@@ -113,8 +113,8 @@ const CATALOG = [
     "category": "Ritual",
     "price_cents": 2800,
     "stock": 20,
-    "description": "A rounded handled cup inspired by slow morning rituals and warm neutral colors.",
-    "image": "static/images/dawn-cup.svg"
+    "description": "A simple pale ceramic cup with a handle, inspired by slow morning rituals.",
+    "image": "static/images/dawn-cup.jpg"
   },
   {
     "slug": "grain-press",
@@ -122,8 +122,8 @@ const CATALOG = [
     "category": "Ritual",
     "price_cents": 7900,
     "stock": 6,
-    "description": "A cylindrical press concept with a simple handle, contrasting top and repeating bands.",
-    "image": "static/images/grain-press.svg"
+    "description": "A transparent coffee press concept with contrasting wood-tone details.",
+    "image": "static/images/grain-press.jpg"
   },
   {
     "slug": "still-candle",
@@ -131,8 +131,8 @@ const CATALOG = [
     "category": "Ritual",
     "price_cents": 3600,
     "stock": 13,
-    "description": "A minimalist candle concept imagined in a pale vessel with a dark, graphic label.",
-    "image": "static/images/still-candle.svg"
+    "description": "A minimalist lit candle in a dark glass vessel.",
+    "image": "static/images/still-candle.jpg"
   },
   {
     "slug": "tide-diffuser",
@@ -140,8 +140,8 @@ const CATALOG = [
     "category": "Ritual",
     "price_cents": 5400,
     "stock": 9,
-    "description": "A narrow glass-inspired vessel with sculptural reeds and a clean geometric silhouette.",
-    "image": "static/images/tide-diffuser.svg"
+    "description": "A clear glass diffuser concept with a cluster of slender reeds.",
+    "image": "static/images/tide-diffuser.jpg"
   },
   {
     "slug": "cove-seat",
@@ -149,8 +149,8 @@ const CATALOG = [
     "category": "Living",
     "price_cents": 14800,
     "stock": 3,
-    "description": "A rounded compact stool concept with softly tapered legs and a broad seat.",
-    "image": "static/images/cove-seat.svg"
+    "description": "A compact round wooden stool concept.",
+    "image": "static/images/cove-seat.jpg"
   },
   {
     "slug": "relay-sleeve",
@@ -158,8 +158,8 @@ const CATALOG = [
     "category": "Workspace",
     "price_cents": 5800,
     "stock": 10,
-    "description": "A neat flat sleeve concept with a folded flap and two-tone seam detail.",
-    "image": "static/images/relay-sleeve.svg"
+    "description": "A flat laptop sleeve concept with contrasting color and simple seams.",
+    "image": "static/images/relay-sleeve.jpg"
   },
   {
     "slug": "trail-tote",
@@ -167,16 +167,16 @@ const CATALOG = [
     "category": "Travel",
     "price_cents": 4900,
     "stock": 15,
-    "description": "A simple sturdy tote concept with rounded corners, contrasting handles and a generous opening.",
-    "image": "static/images/trail-tote.svg"
+    "description": "A neutral utilitarian tote concept with contrasting trim and handles.",
+    "image": "static/images/trail-tote.jpg"
   },
   {
     "slug": "morning-tray",
-    "name": "Morning Oak Tray",
+    "name": "Morning Wooden Tray",
     "category": "Ritual",
     "price_cents": 6200,
     "stock": 8,
-    "description": "A low rounded tray concept with softly carved edges and a subtle wood-inspired rhythm.",
-    "image": "static/images/morning-tray.svg"
+    "description": "A low round wooden serving tray concept with a natural grain.",
+    "image": "static/images/morning-tray.jpg"
   }
 ];

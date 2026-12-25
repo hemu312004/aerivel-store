@@ -1,0 +1,108 @@
+{
+  "photos": {
+    "arc-lamp": "https://www.pexels.com/photo/lamp-on-table-6825311/",
+    "terra-vase": "https://www.pexels.com/photo/ceramic-vase-on-table-8767273/",
+    "form-bowl": "https://www.pexels.com/photo/ceramic-bowl-on-a-wooden-surface-14380628/",
+    "fold-throw": "https://www.pexels.com/photo/a-close-up-shot-of-folded-knitted-clothes-14642652/",
+    "spire-clock": "https://www.pexels.com/photo/photo-of-a-minimalist-clock-7445320/",
+    "folio-notebook": "https://www.pexels.com/photo/closed-notebook-lying-next-to-branch-of-leaves-8489932/",
+    "frame-stand": "https://www.pexels.com/photo/modern-workspace-with-laptop-and-notebook-34502067/",
+    "line-organizer": "https://www.pexels.com/photo/elegant-wooden-desk-organizer-with-clock-31512989/",
+    "axis-bottle": "https://www.pexels.com/photo/white-stainless-water-bottle-on-the-brown-ground-5274793/",
+    "drift-pack": "https://www.pexels.com/photo/a-beige-backpack-near-the-white-wall-8004822/",
+    "orbit-pouch": "https://www.pexels.com/photo/white-drawstring-pouch-3850538/",
+    "horizon-wallet": "https://www.pexels.com/photo/close-up-of-a-handmade-leather-wallet-6651189/",
+    "dawn-cup": "https://www.pexels.com/photo/white-ceramic-mug-on-white-table-6800937/",
+    "grain-press": "https://www.pexels.com/photo/glas-with-wooden-cover-and-handle-13736065/",
+    "still-candle": "https://www.pexels.com/photo/a-lighted-candle-in-a-jar-7004682/",
+    "tide-diffuser": "https://www.pexels.com/photo/sticks-in-glass-jar-8534248/",
+    "cove-seat": "https://www.pexels.com/photo/brown-wooden-stool-3236265/",
+    "relay-sleeve": "https://www.pexels.com/photo/leather-laptop-sleeves-7742558/",
+    "trail-tote": "https://www.pexels.com/photo/handcrafted-canvas-tote-in-natural-light-setting-35685413/",
+    "morning-tray": "https://www.pexels.com/photo/empty-wooden-bowl-and-plate-6962806/",
+    "hero": "https://www.pexels.com/photo/ceramic-tablewares-on-the-table-11232063/"
+  },
+  "products": {
+    "arc-lamp": [
+      "Arc No. 01 Lamp",
+      "A compact globe-style lamp, imagined for quiet reading corners."
+    ],
+    "terra-vase": [
+      "Terra Ceramic Vase",
+      "A matte ochre ceramic vessel with a simple sculptural profile."
+    ],
+    "form-bowl": [
+      "Form Ceramic Bowl",
+      "A pale sculptural ceramic bowl with a softly curved profile."
+    ],
+    "fold-throw": [
+      "Fold Knitted Throw",
+      "A textured knitted throw in warm neutral colors, imagined for layering."
+    ],
+    "spire-clock": [
+      "Spire Desk Clock",
+      "A minimalist rectangular desk clock with clean lines."
+    ],
+    "folio-notebook": [
+      "Folio Notebook",
+      "A warm rust-colored notebook with a dark elastic closure."
+    ],
+    "frame-stand": [
+      "Frame Laptop Stand",
+      "An angled laptop riser concept for a thoughtfully organized workstation."
+    ],
+    "line-organizer": [
+      "Line Desk Organizer",
+      "A compact wooden organizer concept with spaces for stationery and a clock."
+    ],
+    "axis-bottle": [
+      "Axis Travel Bottle",
+      "A pale reusable bottle concept with a contrasting carry lid."
+    ],
+    "drift-pack": [
+      "Drift Day Pack",
+      "A softly structured neutral day pack for everyday carry."
+    ],
+    "orbit-pouch": [
+      "Orbit Carry Pouch",
+      "A compact pale drawstring pouch concept for small everyday objects."
+    ],
+    "horizon-wallet": [
+      "Horizon Card Wallet",
+      "A warm leather-look wallet concept with overlapping card pockets."
+    ],
+    "dawn-cup": [
+      "Dawn Ceramic Cup",
+      "A simple pale ceramic cup with a handle, inspired by slow morning rituals."
+    ],
+    "grain-press": [
+      "Grain Coffee Press",
+      "A transparent coffee press concept with contrasting wood-tone details."
+    ],
+    "still-candle": [
+      "Still Candle Vessel",
+      "A minimalist lit candle in a dark glass vessel."
+    ],
+    "tide-diffuser": [
+      "Tide Reed Diffuser",
+      "A clear glass diffuser concept with a cluster of slender reeds."
+    ],
+    "cove-seat": [
+      "Cove Accent Stool",
+      "A compact round wooden stool concept."
+    ],
+    "relay-sleeve": [
+      "Relay Laptop Sleeve",
+      "A flat laptop sleeve concept with contrasting color and simple seams."
+    ],
+    "trail-tote": [
+      "Trail Utility Tote",
+      "A neutral utilitarian tote concept with contrasting trim and handles."
+    ],
+    "morning-tray": [
+      "Morning Wooden Tray",
+      "A low round wooden serving tray concept with a natural grain."
+    ]
+  },
+  "asset_extension": ".jpg"
+}
