@@ -1,32 +1,19 @@
-# Aerivel Studio
+# Aerivel Studio — Browser Edition
 
-A full-stack ecommerce storefront for a fictional editorial home and lifestyle brand.
+An independently built, AI-assisted fictional storefront portfolio demonstration. Original product illustrations and the distinctive editorial storefront design come from the separate Aerivel Studio full-stack source project. This edition is a static site that works without a server API or paid service. There are no credentials, payment fields, real products or shipping.
 
-## Features
-- 20 illustrated products, categories, search, sort and product-detail views.
-- Secure demo account sessions, persistent carts and wishlists.
-- Transactional stock checks, idempotent simulated checkout and account-specific order history.
+## Run
+Open index.html on a modern browser, or serve the folder with `python -m http.server 8000` and open localhost:8000. Browser storage may be restricted for file URLs; a local HTTP server is preferred.
+For GitHub Pages, publish the folder contents at repository root using Pages / Deploy from branch; all links/assets are relative and no build is needed.
 
-## Run locally
+- Search, filter category, sort, price and stock across 20 fictional product illustrations.
+- Inspect product detail, add or remove bag quantities, save and view wishlist.
+- Confirm simulated orders, inspect history under My studio, observe sample stock changes, and reset the browser's own demo data.
+- Data persists in the current browser via localStorage. It is not shared between browsers or synced across devices, and can be cleared by browser settings. Different simultaneous tabs are not transactional. Demo data is editable locally and not appropriate for real transactions or sensitive information. No network API or credentials.
+- For genuine database-backed login, authorization, stock transactions and multi-user isolation, see the **separate full-stack source edition**. This static edition does not claim any of those server capabilities.
 
-```bash
-python -m pip install -r requirements.txt
-python run.py
-```
+## Tests
+`node tests/test-store.cjs` verifies the real browser data module through its entry point, including category/price filtering, detail, stock guard, persistence, wishlist, confirmation guard, checkout calculations, stock decrement, empty bag guard and reset.
+`node --check static/app.js && node --check static/browser-store.js` verifies script syntax.
 
-Open http://127.0.0.1:8770. Create a fictional demo account using a disposable password, then try the catalogue, bag and simulated checkout.
-
-```bash
-python -m unittest discover -s tests -p "test_http.py" -v
-node tests/verify_ui.cjs
-```
-
-Eight actual HTTP/database test groups and five frontend-script scenarios passed, including account isolation, persistence, concurrent stock checks and duplicate checkout retries.
-
-Desktop browser end-to-end smoke check: filtered Living products, opened a product, registered a fictional account, added/saved a product, refreshed to verify persisted state, changed quantity, created a simulated order, checked stock/order history and re-login persistence, then deleted the fictional account.
-
-[Architecture and verification](docs/implementation.md)
-
-**Stack:** Python, FastAPI, SQLite, JavaScript, HTML, CSS, original SVG illustrations.
-
-The checkout is a simulation: no real payments, shipping, addresses, card details or merchant transactions. Independent AI-assisted portfolio project with fictional products, not client work.
+MIT license. AI-assisted portfolio concept, to be reviewed by the portfolio owner. Fictional inventory, no client work.

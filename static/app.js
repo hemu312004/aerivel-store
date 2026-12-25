@@ -1,8 +1,8 @@
 "use strict";
 const get=id=>document.getElementById(id);
 const money=cents=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cents/100);
-let session={authenticated:false},cart={items:[],total_cents:0,count:0},wishlist=[],products=[],category="",savedOnly=false,authMode="login",busy=false,requestVersion=0,pendingAction=null,checkoutKey=null;
-const allDialogs=["product-dialog","auth-dialog","account-dialog","cart-dialog","orders-dialog"];
+let cart={items:[],total_cents:0,count:0},wishlist=[],products=[],category="",savedOnly=false,busy=false,requestVersion=0,checkoutKey=null;
+const allDialogs=["product-dialog","account-dialog","cart-dialog","orders-dialog"];
 function elt(tag,text,cls){
   const node=document.createElement(tag);
   if(text!==undefined)node.textContent=String(text);
@@ -22,39 +22,10 @@ function openDialog(id){
 function closeDialog(id){if(get(id).open)get(id).close();}
 document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeDialog(button.dataset.close)));
 for(const id of allDialogs){get(id).addEventListener("click",event=>{if(event.target===get(id)){const rect=get(id).getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDialog(id);}});}
-async function request(path,method="GET",body){
-  const options={method,headers:{},credentials:"same-origin"};
-  if(method!=="GET"){
-    options.headers["X-Demo-Request"]="1";
-    if(session.authenticated&&session.csrf)options.headers["X-CSRF-Token"]=session.csrf;
-    if(body!==undefined){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
-  }
-  const response=await fetch(path,options);
-  const payload=await response.json().catch(()=>({}));
-  if(!response.ok){
-    const detail=payload.detail;
-    const error=new Error(detail?.message||"Request could not be completed ("+response.status+").");
-    error.code=detail?.code;error.status=response.status;throw error;
-  }
-  return payload;
-}
-function header(){
-  get("account").textContent=session.authenticated?session.username:"Account";
-  get("saved-count").textContent=wishlist.length;
-  get("bag-count").textContent=cart.count;
-}
-async function refreshAccount(){
-  try{
-    session=await request("/api/session");
-    if(session.authenticated){
-      const [bag,saved]=await Promise.all([request("/api/cart"),request("/api/wishlist")]);cart=bag;wishlist=saved;
-    }else{cart={items:[],total_cents:0,count:0};wishlist=[];}
-  }catch(error){
-    if(error.status===401){session={authenticated:false};cart={items:[],total_cents:0,count:0};wishlist=[];}
-    else throw error;
-  }
-  header();
-}
+const browserStore = createBrowserStore(CATALOG, window.localStorage);
+async function request(path,method="GET",body){return browserStore.request(path,method,body);}
+function header(){get("saved-count").textContent=wishlist.length;get("bag-count").textContent=cart.count;}
+async function refreshAccount(){cart=await request("/api/cart"); wishlist=await request("/api/wishlist");header();}
 function wishSaved(slug){return wishlist.some(product=>product.slug===slug);}
 function categoryButtons(){
   document.querySelectorAll("[data-category]").forEach(button=>{
@@ -67,7 +38,7 @@ function renderProducts(){
   const displayed=savedOnly?products.filter(product=>wishSaved(product.slug)):products;
   get("result-count").textContent=displayed.length+" fictional product"+(displayed.length===1?"":"s");
   get("collection-title").textContent=savedOnly?"Your saved objects.":category?category+" objects.":"Objects worth keeping.";
-  get("collection-description").textContent=savedOnly?"Your account's saved fictional products.":"Browse original, thoughtfully illustrated fictional products.";
+  get("collection-description").textContent=savedOnly?"Your browser's saved fictional products.":"Browse original, thoughtfully illustrated fictional products.";
   for(const product of displayed){
     const card=elt("article",undefined,"product-card");
     const imageBox=elt("div",undefined,"product-image");
@@ -98,43 +69,12 @@ async function loadCatalog(){
     products=data;renderProducts();
   }catch(error){if(version===requestVersion){products=[];renderProducts();status(error.message,"error");}}
 }
-function requireUser(action){
-  if(session.authenticated){action();return;}
-  pendingAction=action;authMode="login";renderAuth();openDialog("auth-dialog");
-}
-function renderAuth(){
-  get("auth-title").textContent=authMode==="login"?"Welcome back.":"Create a demo account.";
-  get("auth-submit").textContent=authMode==="login"?"Sign in":"Register fictional account";
-  get("auth-switch").textContent=authMode==="login"?"New here? Create demo account":"Already registered? Sign in";
-  get("auth-message").textContent="";
-}
-get("auth-switch").addEventListener("click",()=>{authMode=authMode==="login"?"register":"login";renderAuth();});
-get("auth-form").addEventListener("submit",async event=>{
-  event.preventDefault();if(busy)return;busy=true;get("auth-submit").disabled=true;dialogStatus("auth-message","Checking demo account…");
-  try{
-    session=await request("/api/"+authMode,"POST",{username:get("username").value,password:get("password").value});
-    get("password").value="";await refreshAccount();renderProducts();closeDialog("auth-dialog");status("Signed in as "+session.username+".","success");
-    const next=pendingAction;pendingAction=null;busy=false;if(next)await next();
-  }catch(error){dialogStatus("auth-message",error.message,true);}
-  finally{busy=false;get("auth-submit").disabled=false;}
-});
-get("auth-dialog").addEventListener("close",()=>{get("password").value="";});
-get("account").addEventListener("click",()=>{
-  if(!session.authenticated){pendingAction=null;authMode="login";renderAuth();openDialog("auth-dialog");}
-  else{get("account-name").textContent="Signed in as "+session.username;openDialog("account-dialog");}
-});
-get("logout").addEventListener("click",async()=>{
-  if(busy)return;busy=true;
-  try{
-    await request("/api/logout","POST");session={authenticated:false};cart={items:[],total_cents:0,count:0};wishlist=[];savedOnly=false;checkoutKey=null;pendingAction=null;closeDialog("account-dialog");header();await loadCatalog();status("Signed out of the demo account.","success");
-  }catch(error){status(error.message,"error");}finally{busy=false;}
-});
+function requireUser(action){return action();}
+get("account").addEventListener("click",()=>openDialog("account-dialog"));
 get("delete-account").addEventListener("click",async()=>{
-  if(busy||!window.confirm("Delete your fictional account, cart, wishlist and all simulated order records? Shared demo stock will not be restored."))return;
-  busy=true;
-  try{
-    await request("/api/account/delete","POST",{confirm:true});session={authenticated:false};cart={items:[],total_cents:0,count:0};wishlist=[];savedOnly=false;checkoutKey=null;pendingAction=null;closeDialog("account-dialog");header();await loadCatalog();status("Fictional account and its data deleted.","success");
-  }catch(error){status(error.message,"error");}finally{busy=false;}
+ if(busy||!window.confirm("Reset this browser's fictional bag, wishlist, stock and simulated orders?"))return;
+ try{browserStore.reset();savedOnly=false;checkoutKey=null;closeDialog("account-dialog");await refreshAccount();await loadCatalog();status("Local demo reset.","success");}
+ catch(error){status(error.message,"error");}
 });
 async function toggleWish(product,desired){
   requireUser(async()=>{
@@ -219,8 +159,8 @@ get("checkout-confirm").addEventListener("change",updateCheckoutButton);
 get("checkout").addEventListener("click",async()=>{
   if(busy||!get("checkout-confirm").checked||!cart.items.length)return;
   busy=true;updateCheckoutButton();dialogStatus("cart-message","Creating fictional order…");
-  // Reuse the key if a request fails before its response is received.
-  if(!checkoutKey) checkoutKey=crypto.randomUUID().replace(/-/g,"");
+  // Local-only action label; no network request.
+  if(!checkoutKey) checkoutKey=String(Date.now())+"-"+Math.random().toString(36).slice(2);
   try{
     const order=await request("/api/checkout","POST",{confirm:true,checkout_key:checkoutKey});
     checkoutKey=null;get("checkout-confirm").checked=false;cart=await request("/api/cart");renderCart();await loadCatalog();
@@ -258,8 +198,6 @@ get("reset-filters").addEventListener("click",()=>{category="";savedOnly=false;g
 let searchTimer;get("search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadCatalog,160);});
 (async()=>{
   try{
-    const health=await request("/api/health");
-    if(health.mode==="public_sample")get("storage-note").textContent="Public fictional demo: separate account records, shared sample inventory, and ephemeral hosting. Data may reset without notice. Delete your account to remove your fictional order history.";
     await refreshAccount();await loadCatalog();
   }
   catch(error){status("Could not initialize the demo: "+error.message,"error");}
